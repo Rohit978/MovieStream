@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta name="theme-color" content="#0a0e27">
+    <link rel="stylesheet" href="style.css">
+    <title>MovieStream - Your Movie Hub</title>
+   
+</head>
+<body>
+    <div class="bg-animation">
+        <div class="floating-orbs">
+            <div class="orb"></div>
+            <div class="orb"></div>
+            <div class="orb"></div>
+        </div>
+        <div class="stars" id="stars"></div>
+    </div>
+
+    <nav class="navbar">
+        <div class="logo" onclick="loadHomepage()">🎬 MovieStream</div>
+        <div class="search-bar">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="searchInput" placeholder="Search movies..." autocomplete="off">
+        </div>
+        <div class="nav-links">
+            <a onclick="loadHomepage()">Home</a>
+            <a onclick="loadNetflixContent()">Netflix</a>
+            <a onclick="loadUpcoming()">Upcoming</a>
+            <button class="ai-chat-btn" onclick="toggleChat()">🤖 AI Assistant</button>
+        </div>
+    </nav>
+
+    <div class="hero">
+        <h1>Welcome to MovieStream</h1>
+        <p>Discover amazing films with our intelligent AI recommendation assistant</p>
+        <div class="stats-bar">
+            <div class="stat-item">
+                <div class="stat-number">10,000+</div>
+                <div class="stat-label">Movies</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">4K</div>
+                <div class="stat-label">HD Quality</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">Daily</div>
+                <div class="stat-label">Updates</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div id="mainContentArea" class="main-content-area"></div>
+    </div>
+
+    <div class="modal" id="movieModal">
+        <div class="modal-content">
+            <button class="close-btn" id="closeModal" aria-label="Close">&times;</button>
+            <div id="videoPlayerContainer" class="video-player-container" style="display: none;"></div>
+            <div id="modalBody" class="modal-body"></div>
+        </div>
+    </div>
+
+    <div class="ai-chatbot">
+        <button class="chat-toggle-btn" id="chatToggleBtn" onclick="toggleChat()">🤖</button>
+        <div class="chat-window" id="chatWindow">
+            <div class="chat-header">
+                <div class="chat-header-info">
+                    <div class="ai-avatar">🎬</div>
+                    <div class="ai-info">
+                        <h3>MovieMate AI</h3>
+                        <div class="ai-status">
+                            <span class="status-dot"></span>
+                            <span>Online & Ready</span>
+                        </div>
+                    </div>
+                </div>
+                <button class="chat-close" onclick="toggleChat()">×</button>
+            </div>
+            <div class="chat-messages" id="chatMessages">
+            </div>
+            <div class="chat-input-area">
+                <input type="text" class="chat-input" id="chatInput" placeholder="Ask about any movie..." />
+                <button class="send-btn" id="sendBtn" onclick="sendMessage()">➤</button>
+            </div>
+        </div>
+    </div>
+<script src="main.js"></script>
+</body>
+</html>
+
